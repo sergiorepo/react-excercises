@@ -1,5 +1,5 @@
-export default function EmployeesCount({employees}){
+export default function EmployeeCount({employeeslength}){
     return (
-        <h2 class="text-lg m-5">Total Employees: {employees.length}</h2>
+        <h2 className="text-lg m-5">Total Employees: {employeeslength}</h2>
     )
 }
