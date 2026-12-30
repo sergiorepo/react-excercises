@@ -1,6 +1,12 @@
 import EmployeeRow from './EmployeeRow';
+import EmployeeEmptyRow from './EmployeeEmptyRow';
 
 export default function EmployeeTable({ employees }) {
+
+    const rows = employees.lenght 
+                 ? employees.map(employee => (<EmployeeRow key={employee.id} employee={employee} />))
+                 : <EmployeeEmptyRow />;
+
     return (
 
 
@@ -16,15 +22,10 @@ export default function EmployeeTable({ employees }) {
                 </tr>
             </thead>
             <tbody className="bg-white divide-y divide-gray-200">
-                {
-                    employees.map(employee => (
-                        <EmployeeRow key={employee.id} employee={employee} />
-                    )
-                    )
-                }
+                {rows}
             </tbody>
         </table>
 
-        
+
     );
 }
