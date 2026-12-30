@@ -3,7 +3,7 @@ import EmployeeEmptyRow from './EmployeeEmptyRow';
 
 export default function EmployeeTable({ employees }) {
 
-    const rows = employees.lenght 
+    const rows = employees.length > 0 
                  ? employees.map(employee => (<EmployeeRow key={employee.id} employee={employee} />))
                  : <EmployeeEmptyRow />;
 
