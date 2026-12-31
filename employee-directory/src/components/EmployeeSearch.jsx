@@ -1,6 +1,7 @@
 
-export default function EmployeeSearch(){
+export default function EmployeeSearch({ onSearchChange, searchTerm }) {
     return (
-        <input type="search" onChange={(e) => fiterEmployees(e.target.value)} placeholder="Search employees..."/>
+        <input type="search" placeholder="Search employees..."
+            value={searchTerm} onChange={(e) => onSearchChange(e.target.value)} />
     )
 }

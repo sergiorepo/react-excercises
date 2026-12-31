@@ -1,23 +1,26 @@
-import {useState}  from 'react'
+import { useState } from 'react'
 import EmployeeCount from './components/EmployeeCount';
 import EmployeeTable from './components/EmployeeTable';
-import Heading from './components/Heading'; 
-
+import Heading from './components/Heading';
+import { employees as employeesData } from './data/employees';
+import EmployeeSearch from './components/EmployeeSearch';
 
 export default function App() {
 
-const [employees, setEmployees] = useState('employees')
-const fiterEmployees = (keyword) => {
-    employees.filter((employee => employee.firstName.toLowerCase().includes(keyword.toLowerCase()) 
-                                  || employee.lastName.toLowerCase().includes(keyword.toLowerCase())))
-    setEmployees(employees);
-}
+  const [searchTerm, setSearchTerm] = useState('');
+
+  function handleSearchChange(value) {
+    setSearchTerm(value);
+  }
+
+  const filteredEmployees = employeesData.filter((employee) => employee.firstName.concat(' ', employee.lastName).toLowerCase().includes(searchTerm.trim().toLowerCase()));
 
   return (
     <>
-    <Heading/>
-    <EmployeeCount employees={employeesData.lenght} />
-    <EmployeeTable employees={employeesData} />
+      <Heading />
+      <EmployeeCount employeesTotal={employeesData.length} employeesVisible={filteredEmployees.length} />
+      <EmployeeSearch onSearchChange={handleSearchChange} searchTerm={searchTerm} />
+      <EmployeeTable employees={filteredEmployees} />
     </>
   );
 }
