@@ -1,5 +1,7 @@
-export default function EmployeeCount({employeesVisible, employeesTotal}){
+export default function EmployeeCount({ employeesVisible, employeesTotal }) {
     return (
-        <h2 className="text-lg m-5">Viewing {employeesVisible} of {employeesTotal} Employees.</h2>
+        <div className="text-right">
+            <h2 className="text-sm font-medium text-gray-700">Viewing {employeesVisible} of {employeesTotal} Employees.</h2>
+        </div>
     )
 }

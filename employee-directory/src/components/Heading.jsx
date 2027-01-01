@@ -1,5 +1,7 @@
 export default function Heading(){
     return (
-        <h1 className="text-2xl m-5">Employee Data</h1>
+        <header>    
+            <h1 className="text-3xl border-b py-5 font-extrabold">Employee Data</h1>
+        </header>
     )
 }

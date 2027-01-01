@@ -16,11 +16,15 @@ export default function App() {
   const filteredEmployees = employeesData.filter((employee) => employee.firstName.concat(' ', employee.lastName).toLowerCase().includes(searchTerm.trim().toLowerCase()));
 
   return (
-    <>
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <Heading />
-      <EmployeeCount employeesTotal={employeesData.length} employeesVisible={filteredEmployees.length} />
-      <EmployeeSearch onSearchChange={handleSearchChange} searchTerm={searchTerm} />
-      <EmployeeTable employees={filteredEmployees} />
-    </>
+      <main>
+        <div className='columns-2 py-3'>
+          <EmployeeSearch onSearchChange={handleSearchChange} searchTerm={searchTerm} />
+          <EmployeeCount employeesVisible={filteredEmployees.length} employeesTotal={employeesData.length} />
+        </div>
+        <EmployeeTable employees={filteredEmployees} />
+      </main>
+    </div>
   );
 }
