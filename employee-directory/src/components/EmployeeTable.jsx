@@ -2,10 +2,10 @@ import EmployeeRow from './EmployeeRow';
 import EmployeeEmptyRow from './EmployeeEmptyRow';
 
 export default function EmployeeTable({ employees }) {
-
-    const rows = employees.length > 0 
-                 ? employees.map(employee => (<EmployeeRow key={employee.id} employee={employee} />))
-                 : <EmployeeEmptyRow />;
+    console.count('EmployeeTable rendered');
+    const rows = employees.length > 0
+        ? employees.map(employee => (<EmployeeRow key={employee.id} employee={employee} />))
+        : <EmployeeEmptyRow />;
 
     return (
 
